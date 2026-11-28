@@ -1,0 +1,672 @@
+// ==========================================
+// 1. VARIABLES DE DISEÑO Y PALETA UNIFICADA
+// ==========================================
+@use "sass:color";
+
+// Paleta de colores (Fusiona el verde bosque/menta/tierra del CSS con los acentos de la One Page)
+$forest-dark: #1b4332;
+$forest-deep: #0f2a1e;
+$forest-mid: #2d6a4f;
+$forest-light: #52b788;
+$forest-mint: #95d5b2;
+$earth-accent: #b08968;
+$gold-accent: #b8864b;
+$gold-hover: #9e7039;
+
+$cream-bg: #f8f5ef;
+$cream-soft: #f1efe9;
+$text-dark: #2b2b2b;
+$whatsapp-green: #25d366;
+
+// Sombras y tipografías
+$shadow-soft: 0 10px 30px -12px rgba(27, 67, 50, 0.25);
+$shadow-strong: 0 20px 50px -15px rgba(27, 67, 50, 0.45);$font-serif: 'Fraunces', Georgia, serif;
+$font-sans: 'Outfit', 'Segoe UI', sans-serif;
+$transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// ==========================================
+// 2. ANIMACIONES KEYFRAMES
+// ==========================================
+@keyframes heroEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kenBurns {
+  0% {
+    transform: scale(1) translate(0, 0);
+  }
+  100% {
+    transform: scale(1.16) translate(-1.5%, -1%);
+  }
+}
+
+.ev-hero-anim {
+  animation: heroEntrance 1s ease both;
+}
+
+// ==========================================
+// 3. BASE Y TIPOGRAFÍA
+// ==========================================
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: $font-sans;
+  color: $text-dark;
+  line-height: 1.65;
+  background-color: $cream-bg;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .h1, .h2, .h3, .h4 {
+  font-family: $font-serif;
+  color: $forest-dark;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.py-6 {
+  padding-top: 5.5rem;
+  padding-bottom: 5.5rem;
+}
+
+.ev-section-cream {
+  background-color: $cream-bg;
+}
+
+.ev-bg-forest {
+  background-color: $forest-dark;
+}
+
+.text-forest {
+  color: $forest-dark !important;
+}
+
+.text-gold {
+  color: $forest-mint !important;
+}
+
+.ev-section-cream .text-gold,
+.bg-white .text-gold {
+  color: $earth-accent !important;
+}
+
+.ev-tracking {
+  letter-spacing: 2px;
+}
+
+.ev-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  color: $forest-mid;
+  margin-bottom: 0.75rem;
+}
+
+.ev-bg-forest .ev-eyebrow,
+.ev-hero .ev-eyebrow,
+.ev-pdf-banner .ev-eyebrow {
+  color: $forest-mint;
+}
+
+// ==========================================
+// 4. BOTONES PERSONALIZADOS (ESTILO ORGÁNICO REDONDEADO)
+// ==========================================
+.ev-btn-gold {
+  background: linear-gradient(135deg, $forest-mid,$forest-light);
+  border: none;
+  color: #ffffff;
+  border-radius: 999px;
+  font-family: $font-sans;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  box-shadow: 0 10px 25px -8px rgba(45, 106, 79, 0.7);
+  transition: transform 0.25s, box-shadow 0.25s, background 0.3s;
+
+  &:hover, &:focus {
+    background: linear-gradient(135deg, $forest-light,$forest-mint);
+    color: $forest-deep;
+    transform: translateY(-3px);
+    box-shadow: 0 14px 32px -8px rgba(82, 183, 136, 0.8);
+  }
+}
+
+.ev-btn-outline {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  color: #ffffff;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: $transition;
+
+  &:hover {
+    background: #ffffff;
+    color: $forest-dark;
+    transform: translateY(-3px);
+  }
+}
+
+.ev-btn-forest-outline {
+  background-color: transparent;
+  border: 1.5px solid $forest-dark;
+  color: $forest-dark;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: $transition;
+
+  &:hover {
+    background-color: $forest-dark;
+    color: #ffffff;
+    transform: translateY(-3px);
+  }
+}
+
+.ev-btn-whatsapp {
+  background-color: $whatsapp-green;
+  color: #ffffff;
+  border-radius: 999px;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+  transition: $transition;
+
+  &:hover {
+    background-color: color.adjust($whatsapp-green,$lightness: -6%);
+    color: #ffffff;
+    transform: translateY(-2px);
+  }
+}
+
+// ==========================================
+// 5. NAVBAR Y MENÚ HAMBURGUESA (CON GLASSMORPHISM)
+// ==========================================
+.ev-navbar {
+  background: rgba(27, 67, 50, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.9rem 0;
+  transition: $transition;
+
+  .ev-brand-text {
+    color: #ffffff;
+    font-family: $font-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+
+    .ev-brand-sub {
+      font-family: $font-sans;
+      font-size: 0.62rem;
+      letter-spacing: 2px;
+      color: $forest-mint;
+    }
+  }
+
+  .ev-toggler {
+    border: 1px solid rgba($forest-mint, 0.6);
+    background-color: $forest-deep;
+    border-radius: 10px;
+    padding: 0.45rem 0.65rem;
+
+    &:focus {
+      box-shadow: 0 0 0 0.2rem rgba($forest-mint, 0.35);
+    }
+
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%2395d5b2' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2.4' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+  }
+
+  .nav-link {
+    color: #e8f5ee;
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+
+    &:hover, &.active {
+      color: $forest-mint;
+    }
+  }
+
+  .ev-dropdown-menu {
+    background-color: $forest-deep;
+    border: 1px solid rgba($forest-mint, 0.25);
+    border-radius: 14px;
+    padding: 0.5rem;
+    box-shadow: $shadow-strong;
+
+    .dropdown-item {
+      color: #e8f5ee;
+      font-size: 0.85rem;
+      border-radius: 8px;
+      padding: 0.6rem 1rem;
+      transition: $transition;
+
+      &:hover {
+        background-color: rgba($forest-light, 0.2);
+        color: $forest-mint;
+      }
+    }
+  }
+}
+
+// ==========================================
+// 6. HERO BANNER CON EFECTO KEN BURNS
+// ==========================================
+.ev-hero {
+  position: relative;
+  min-height: 92vh;
+  padding-top: 85px;
+  overflow: hidden;
+  isolation: isolate;
+
+  // Fondo dinámico animado Ken Burns
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -5%;
+    background: url('../img/Banner.jpg') no-repeat center center / cover;
+    animation: kenBurns 22s ease-in-out infinite alternate;
+    z-index: -2;
+    will-change: transform;
+  }
+
+  h1 {
+    color: #ffffff;
+    font-weight: 900;
+    line-height: 1.08;
+    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+  }
+
+  p {
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+  }
+
+  .ev-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(27, 67, 50, 0.72) 0%,
+      rgba(15, 42, 30, 0.55) 50%,
+      rgba(27, 67, 50, 0.88) 100%
+    );
+    z-index: -1;
+  }
+}
+
+// ==========================================
+// 7. TRANSICIÓN FOTOGRÁFICA, TARJETAS Y PROMO
+// ==========================================
+.ev-editorial-frame,
+.ev-poster-frame {
+  padding: 10px;
+  border-radius: 24px;
+  border: 1px solid rgba($forest-dark, 0.08);
+  background-color: #ffffff;
+  box-shadow: $shadow-strong;
+  overflow: hidden;
+
+  img {
+    border-radius: 16px;
+    transition: transform 0.5s ease;
+  }
+
+  &:hover img {
+    transform: scale(1.02);
+  }
+}
+
+.ev-photo-crossfade {
+  border-radius: 16px;
+  overflow: hidden;
+
+  .carousel-item {
+    transition: opacity 1.1s ease-in-out;
+
+    img {
+      height: 380px;
+      object-fit: cover;
+    }
+  }
+
+  .ev-slide-badge {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 0.75rem 1.2rem;
+    background: linear-gradient(to top, rgba($forest-deep, 0.9), transparent);
+    color: #ffffff;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+}
+
+.ev-icon-card {
+  position: relative;
+  border-radius: 20px;
+  border: 1px solid rgba($forest-dark, 0.06);
+  box-shadow: $shadow-soft;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+
+  .ev-card-num {
+    position: absolute;
+    top: 1rem;
+    right: 1.25rem;
+    font-family: $font-serif;
+    font-size: 1.5rem;
+    color: rgba($forest-mid, 0.25);
+  }
+
+  .ev-icon-box {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background-color: $cream-bg;
+    border: 1px solid rgba($forest-light, 0.35);
+    color: $forest-light;
+    font-size: 1.75rem;
+    justify-content: center;
+    align-items: center;
+    @include flex-center;
+    transition: transform 0.35s ease, color 0.35s ease, background-color 0.35s ease;
+  }
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: $shadow-strong;
+
+    .ev-icon-box {
+      transform: scale(1.12) rotate(-5deg);
+      background-color: $forest-dark;
+      color: $earth-accent;
+    }
+  }
+}
+
+.ev-pdf-banner {
+  background-color: $forest-deep;
+  border-radius: 20px;
+  border-left: 5px solid $forest-light;
+  box-shadow: $shadow-strong;
+}
+
+// ==========================================
+// 8. SECCIÓN FOTOGRÁFICA Y MULTIMEDIA
+// ==========================================
+.ev-btn-filter {
+  border: 1.5px solid rgba($forest-dark, 0.2);
+  border-radius: 999px;
+  color: $forest-dark;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.45rem 1.2rem;
+  transition: $transition;
+
+  &:hover, &.active {
+    background-color: $forest-dark;
+    border-color: $forest-dark;
+    color: #ffffff;
+  }
+}
+
+.ev-gallery-tile {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  border-radius: 20px;
+  background-color: $forest-deep;
+  box-shadow: $shadow-soft;
+
+  &.ev-tile-tall {
+    height: 360px;
+  }
+
+  &.ev-tile-std {
+    height: 260px;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+
+  .ev-tile-caption {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba($forest-deep, 0.88) 0\%, rgba($forest-deep, 0.1) 60%, transparent 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.35rem;
+    color: #ffffff;
+
+    .ev-tile-cat {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: $forest-mint;
+      margin-bottom: 0.2rem;
+    }
+
+    h4 {
+      color: #ffffff;
+      font-size: 1.15rem;
+      margin-bottom: 0;
+    }
+  }
+
+  &:hover img {
+    transform: scale(1.06);
+  }
+}
+
+// Bordes redondeados para contenedores de audio, video, mapa y tarjetas internas
+#experiencia .border,
+#promocion .border,
+#experiencia .ratio,
+.ev-map-frame {
+  border-radius: 20px !important;
+  overflow: hidden;
+  box-shadow: $shadow-soft;
+}
+
+// ==========================================
+// 9. FORMULARIO EMAILJS (GLASSMORPHISM), REDES Y FLOTANTES
+// ==========================================
+.ev-form-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 24px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: $shadow-strong;
+  color: #ffffff !important;
+
+  h3, .form-label, strong {
+    color: #ffffff !important;
+  }
+
+  p, li, .text-muted {
+    color: rgba(232, 245, 238, 0.85) !important;
+  }
+
+  // Hace blanco el botón de correo sin cambiar su clase en el HTML
+  .ev-btn-forest-outline {
+    border-color: rgba(255, 255, 255, 0.65);
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+
+    &:hover {
+      background-color: #ffffff;
+      color: $forest-dark;
+    }
+  }
+}
+
+.ev-social-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.65rem 1.35rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba($forest-mint, 0.6);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 500;
+  transition: $transition;
+
+  &:hover {
+    background-color: $forest-light;
+    border-color: $forest-light;
+    color: $forest-deep;
+    transform: translateY(-2px);
+  }
+}
+
+.ev-footer {
+  background-color: $forest-deep;
+  color: #c8d8cf;
+
+  .ev-footer-links a {
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: none;
+    transition: $transition;
+
+    &:hover {
+      color: $forest-mint;
+    }
+  }
+}
+
+// Botón flotante WhatsApp (Circular y abajo a la izquierda como en el CSS original)
+.ev-whatsapp-float {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background-color: $whatsapp-green;
+  color: #ffffff;
+  font-size: 1.9rem;
+  text-decoration: none;
+  z-index: 1030;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+  @include flex-center;
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: scale(1.1);
+    color: #ffffff;
+  }
+}
+
+// Botón ScrollTop (Circular y abajo a la derecha como en el CSS original)
+.ev-top-anchor {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: $forest-dark;
+  border: 1.5px solid rgba($forest-mint, 0.4);
+  color: #ffffff;
+  font-size: 1.15rem;
+  z-index: 1030;
+  opacity: 0;
+  visibility: hidden;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  @include flex-center;
+  transition: $transition;
+
+  &.show {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  &:hover {
+    background-color: $forest-light;
+    color: $forest-deep;
+    transform: translateY(-3px);
+  }
+}
+
+// ==========================================
+// 10. AJUSTES RESPONSIVOS MÓVIL (360px+)
+// ==========================================
+@media (max-width: 575.98px) {
+  .py-6 {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .ev-navbar {
+    .ev-brand-text {
+      font-size: 0.98rem;
+    }
+
+    .navbar-collapse {
+      background-color: $forest-deep;
+      border-radius: 16px;
+      margin-top: 0.85rem;
+      padding: 1rem;
+      border: 1px solid rgba($forest-mint, 0.3);
+    }
+  }
+
+  .ev-hero {
+    min-height: 100vh;
+    padding-top: 95px;
+    padding-bottom: 2.5rem;
+
+    h1 {
+      font-size: 2rem;
+    }
+
+    .btn {
+      width: 100%;
+      text-align: center;
+    }
+  }
+
+  .ev-photo-crossfade .carousel-item img {
+    height: 250px;
+  }
+
+  .ev-gallery-tile.ev-tile-tall,
+  .ev-gallery-tile.ev-tile-std {
+    height: 230px;
+  }
+}

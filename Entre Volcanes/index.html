@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entre Volcanes | Expedición Ecológica Cartago</title>
+  
+  <!-- Favicon alusivo -->
+  <link rel="icon" type="image/png" href="img/caminante.png">
+  
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Google Fonts (Fraunces + Outfit) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome & AOS Animaciones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  
+  <!-- CSS compilado desde styles.scss -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNavbar" data-bs-offset="85" tabindex="0">
+
+  <!-- =====================================================================
+      MENÚ RESPONSIVO HAMBURGUESA
+      ===================================================================== -->
+  <nav id="mainNavbar" class="navbar navbar-expand-lg fixed-top ev-navbar">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#inicio">
+        <img src="img/caminante.png" alt="Logo Entre Volcanes" width="36" height="36" class="ev-brand-logo">
+        <div class="ev-brand-text">
+          <span class="d-block lh-1">ENTRE VOLCANES</span>
+          <small class="ev-brand-sub">CARTAGO • COSTA RICA</small>
+        </div>
+      </a>
+      
+      <!-- Botón hamburguesa personalizado -->
+      <button class="navbar-toggler ev-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir navegación">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link active" href="#inicio">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#ruta">La Ruta</a></li>
+          <li class="nav-item"><a class="nav-link" href="#galeria">Galería</a></li>
+          <li class="nav-item"><a class="nav-link" href="#promocion">Promoción</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experiencia">Experiencia</a></li>
+          <li class="nav-item"><a class="nav-link" href="#inscripcion">Registro</a></li>
+          
+          <!-- DROPDOWN 1: Parques SINAC (URL externas) -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle ev-dropdown-trigger" href="#ruta" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Parques SINAC
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end ev-dropdown-menu">
+              <li>
+                <a class="dropdown-item" href="https://www.sinac.go.cr/ES/ac/accvc/pnvi/Paginas/default.aspx" target="_blank" rel="noopener noreferrer">
+                  <i class="fa-solid fa-arrow-up-right-from-square me-2 text-gold"></i>Parque Nacional Volcán Irazú
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="https://www.sinac.go.cr/ES/turismo/Paginas/default.aspx" target="_blank" rel="noopener noreferrer">
+                  <i class="fa-solid fa-arrow-up-right-from-square me-2 text-gold"></i>Parque Nacional Volcán Turrialba
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <!-- DROPDOWN 2: Clima y Monitoreo Volcánico (URL externas) -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle ev-dropdown-trigger" href="#experiencia" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Monitoreo
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end ev-dropdown-menu">
+              <li>
+                <a class="dropdown-item" href="https://www.imn.ac.cr/" target="_blank" rel="noopener noreferrer">
+                  <i class="fa-solid fa-cloud-sun me-2 text-gold"></i>Pronóstico del Tiempo (IMN)
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="http://www.ovsicori.una.ac.cr/" target="_blank" rel="noopener noreferrer">
+                  <i class="fa-solid fa-volcano me-2 text-gold"></i>Actividad Volcánica (OVSICORI)
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+            <a href="#inscripcion" class="btn ev-btn-gold btn-sm px-3 py-2">Reservar Cupo</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+      BANNER WEB / BOTÓN DIRECTO A ARCHIVO PDF
+      ===================================================================== -->
+  <header id="inicio" class="ev-hero d-flex align-items-center text-white">
+    <div class="ev-hero-overlay"></div>
+    <div class="container position-relative z-2">
+      <div class="row">
+        <div class="col-lg-8 ev-hero-anim">
+          <span class="ev-eyebrow text-gold mb-3 d-inline-block">EXPEDICIÓN ECOLÓGICA DE ALTA MONTAÑA</span>
+          <h1 class="display-3 fw-normal mb-4">Caminata Conecta con la Naturaleza</h1>
+          <p class="lead mb-4 opacity-90 fw-light" style="max-width: 620px;">
+            Recorre 11 kilómetros entre el Volcán Irazú y el Volcán Turrialba, atravesando bosque nuboso y miradores panorámicos de la cordillera volcánica central.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <!-- Punto 6: Botón que enlaza archivo PDF -->
+            <a href="pdf/autoruta-costa-rica-volcanes-y-refugio-silvestre-ostional.pdf" target="_blank" rel="noopener noreferrer" class="btn ev-btn-gold btn-lg px-4">
+              <i class="fa-solid fa-file-pdf me-2"></i>Descargar Guía PDF
+            </a>
+            <a href="#inscripcion" class="btn ev-btn-outline btn-lg px-4">
+              Reservar Mi Cupo
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       WEB ESTRUCTURADAS EN <main>
+       ===================================================================== -->
+  <main>
+
+    <!-- ===================================================================
+        ICONOGRÁFICA / TRANSICIÓN FOTOGRÁFICA
+        =================================================================== -->
+    <section id="ruta" class="ev-section-cream py-6">
+      <div class="container">
+        <div class="row align-items-center g-5 mb-5">
+          <div class="col-lg-6" data-aos="fade-right">
+            <span class="ev-eyebrow">TRAVESÍA VOLCÁNICA • FICHA TÉCNICA</span>
+            <h2 class="display-5 mb-4">Biodiversidad entre dos colosos de Cartago</h2>
+            <p class="text-muted lh-lg mb-4">
+              Este corredor biológico conecta las faldas del Irazú con el macizo del Turrialba. Una ruta guiada diseñada para amantes del senderismo que buscan aire puro, avistamiento de aves y paisajes volcánicos únicos.
+            </p>
+            <div class="d-flex flex-wrap align-items-center gap-3 gap-sm-4 pt-3 border-top">
+              <div>
+                <span class="d-block h3 mb-0 text-forest">11 Km</span>
+                <small class="text-uppercase text-muted ev-tracking">Distancia</small>
+              </div>
+              <div class="vr"></div>
+              <div>
+                <span class="d-block h3 mb-0 text-forest">8 Horas</span>
+                <small class="text-uppercase text-muted ev-tracking">Duración</small>
+              </div>
+              <div class="vr"></div>
+              <div>
+                <span class="d-block h3 mb-0 text-forest">5:00 AM</span>
+                <small class="text-uppercase text-muted ev-tracking">Salida</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- PUNTO 4: Uso de transición fotográfica (Crossfade suave entre vistas de la ruta) -->
+          <div class="col-lg-6" data-aos="fade-left">
+            <div class="ev-editorial-frame">
+              <div id="routePhotoTransition" class="carousel slide carousel-fade ev-photo-crossfade" data-bs-ride="carousel" data-bs-interval="3800">
+                <div class="carousel-indicators">
+                  <button type="button" data-bs-target="#routePhotoTransition" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Vista 1"></button>
+                  <button type="button" data-bs-target="#routePhotoTransition" data-bs-slide-to="1" aria-label="Vista 2"></button>
+                  <button type="button" data-bs-target="#routePhotoTransition" data-bs-slide-to="2" aria-label="Vista 3"></button>
+                </div>
+                <div class="carousel-inner">
+                  <div class="carousel-item active">
+                    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=950&q=85" class="d-block w-100" alt="Cordillera Volcánica Cartago">
+                    <div class="ev-slide-badge">Macizo Volcánico Central • 2.800 m s. n. m.</div>
+                  </div>
+                  <div class="carousel-item">
+                    <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=950&q=85" class="d-block w-100" alt="Bosque Nuboso en Ruta">
+                    <div class="ev-slide-badge">Corredor Biológico • Bosque Nuboso</div>
+                  </div>
+                  <div class="carousel-item">
+                    <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=950&q=85" class="d-block w-100" alt="Senderos entre Volcanes">
+                    <div class="ev-slide-badge">Travesía Guiada • Irazú – Turrialba</div>
+                  </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#routePhotoTransition" data-bs-slide="prev">
+                  <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                  <span class="visually-hidden">Anterior</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#routePhotoTransition" data-bs-slide="next">
+                  <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                  <span class="visually-hidden">Siguiente</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PUNTO 7: Sección Iconográfica (4 Tarjetas de Ficha Técnica) -->
+        <div class="row g-4 pt-2">
+          <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="0">
+            <div class="ev-icon-card h-100 p-4 bg-white text-center">
+              <span class="ev-card-num">01</span>
+              <div class="ev-icon-box d-flex align-items-center justify-content-center mx-auto mb-3" style="transform: scale(1.15);">
+                <i class="fa-solid fa-mountain-sun"></i>
+              </div>
+              <h3 class="h5 mb-2">Nivel Intermedio</h3>
+              <p class="text-muted small mb-0">Senderos de montaña, tramos rurales y bosque nuboso a más de 2.800 m s. n. m.</p>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+            <div class="ev-icon-card h-100 p-4 bg-white text-center">
+              <span class="ev-card-num">02</span>
+              <div class="ev-icon-box d-flex align-items-center justify-content-center mx-auto mb-3" style="transform: scale(1.15);">
+                <i class="fa-solid fa-kit-medical"></i>
+              </div>
+              <h3 class="h5 mb-2">Guías y Póliza</h3>
+              <p class="text-muted small mb-0">Baquianos locales certificados en rescate, primeros auxilios y póliza INS.</p>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+            <div class="ev-icon-card h-100 p-4 bg-white text-center">
+              <span class="ev-card-num">03</span>
+              <div class="ev-icon-box d-flex align-items-center justify-content-center mx-auto mb-3" style="transform: scale(1.15);">
+                <i class="fa-solid fa-person-hiking"></i>
+              </div>
+              <h3 class="h5 mb-2">Kit Oficial Incluido</h3>
+              <p class="text-muted small mb-0">Mochila de montaña, termo térmico de acero, mapa impermeable y refrigerio.</p>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+            <div class="ev-icon-card h-100 p-4 bg-white text-center">
+              <span class="ev-card-num">04</span>
+              <div class="ev-icon-box d-flex align-items-center justify-content-center mx-auto mb-3" style="transform: scale(1.15);">
+                <i class="fa-solid fa-bottle-water"></i>
+              </div>
+              <h3 class="h5 mb-2">Equipo Personal</h3>
+              <p class="text-muted small mb-0">Botas de tracción, capa impermeable, 2 litros de agua y bloqueador solar.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Franja informativa con acceso directo al PDF oficial -->
+        <div class="ev-pdf-banner mt-5 p-4 p-md-5 d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-4" data-aos="zoom-in">
+          <div>
+            <span class="ev-eyebrow text-gold mb-1 d-block">DOCUMENTO OFICIAL DE RUTA</span>
+            <h3 class="h4 text-white mb-1">Ficha Técnica, Altimetría y Reglamento del Caminante</h3>
+            <p class="text-white-50 small mb-0">Consulta el perfil de elevación, puntos de hidratación y recomendaciones de seguridad.</p>
+          </div>
+          <a href="pdf/Circuito-Volcán-Irazú_compressed.pdf" target="_blank" rel="noopener noreferrer" class="btn ev-btn-gold px-4 py-3 text-nowrap">
+            <i class="fa-solid fa-file-arrow-down me-2"></i>Abrir Ficha en PDF
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+        GALERIA FOTOGRÁFICA CON FILTROS Y LIGHTBOX
+        =================================================================== -->
+    <section id="galeria" class="py-6 bg-white">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5 gap-3" data-aos="fade-up">
+          <div>
+            <span class="ev-eyebrow">POSTALES DE LA EXPEDICIÓN</span>
+            <h2 class="display-5 mb-0">Galería del Corredor Volcánico</h2>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2" id="galleryFilters">
+            <button type="button" class="btn ev-btn-filter active" data-filter="all">Todas</button>
+            <button type="button" class="btn ev-btn-filter" data-filter="volcanes">Volcanes</button>
+            <button type="button" class="btn ev-btn-filter" data-filter="senderos">Senderos</button>
+          </div>
+        </div>
+
+        <!-- Carrusel Principal de la Galería -->
+        <div id="galleryCarousel" class="carousel slide shadow-sm border" data-bs-ride="carousel" data-bs-interval="4500" data-aos="fade-up">
+          <div class="carousel-inner" id="galleryCarouselInner">
+
+            <!-- =========================================================
+              CATEGORÍA 1: VOLCANES (12 FOTOS)
+              ========================================================= -->
+            <div class="carousel-item active gallery-slide" data-category="volcanes">
+              <div class="ev-gallery-tile position-relative" style="height: 520px; cursor: pointer;"
+                  data-bs-toggle="modal" data-bs-target="#galleryModal"
+                  data-img="img/Volcanes/Entrada volcan irazu.jpg"
+                  data-title="Entrada Volcán Irazú"
+                  data-desc="Punto de partida en las alturas del Parque Nacional Volcán Irazú, Cartago.">
+                <img src="img/Volcanes/Entrada volcan irazu.jpg" class="d-block w-100 h-100 object-fit-cover" alt="Entrada Volcán Irazú">
+                <div class="ev-tile-caption">
+                  <span class="ev-tile-cat">Volcanes</span>
+                  <h4>Entrada Volcán Irazú</h4>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-item gallery-slide" data-category="volcanes">
+              <div class="ev-gallery-tile position-relative" style="height: 520px; cursor: pointer;"
+                  data-bs-toggle="modal" data-bs-target="#galleryModal"
+                  data-img="img/Volcanes/Entrada volcan turrialba1 .jpg"
+                  data-title="Acceso Volcán Turrialba"
+                  data-desc="Sector de ingreso hacia el coloso del Volcán Turrialba en Cartago.">
+                <img src="img/Volcanes/Entrada volcan turrialba1 .jpg" class="d-block w-100 h-100 object-fit-cover" alt="Entrada Volcán Turrialba">
+                <div class="ev-tile-caption">
+                  <span class="ev-tile-cat">Volcanes</span>
+                  <h4>Acceso Volcán Turrialba</h4>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-item gallery-slide" data-category="volcanes">
+              <div class="ev-gallery-tile position-relative" style="height: 520px; cursor: pointer;"
+                  data-bs-toggle="modal" data-bs-target="#galleryModal"
+                  data-img="img/Volcanes/Volcan Irazu.jpg"
+                  data-title="Volcán Irazú"
+                  data-desc="Vista panorámica de la cumbre más alta de la cordillera volcánica central.">
+                <img src="img/Volcanes/Volcan Irazu.jpg" class="d-block w-100 h-100 object-fit-cover" alt="Volcán Irazú">
+                <div class="ev-tile-caption">
+                  <span class="ev-tile-cat">Volcanes</span>
+                  <h4>Volcán Irazú</h4>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-item gallery-slide" data-category="volcanes">
+              <div class="ev-gallery-tile position-relative" style="height: 520px; cursor: pointer;"
+                  data-bs-toggle="modal" data-bs-target="#galleryModal"
+                  data-img="img/Volcanes/Volcan Irazu1.jpg"
+                  data-title="Cráter del Volcán Irazú"
+                  data-desc="Formaciones volcánicas y miradores naturales en el macizo del Irazú.">
+                <img src="img/Volcanes/Volcan Irazu1.jpg" class="d-block w-100 h-100 object-fit-cover" alt="Volcán Irazú 1">
+                <div class="ev-tile-caption">
+                  <span class="ev-tile-cat">Volcanes</span>
+                  <h4>Cráter del Volcán Irazú</h4>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-item gallery-slide" data-category="volcanes">
+              <div class="ev-gallery-tile position-relative" style="height: 520px; cursor: pointer;"
+                  data-bs-toggle="modal" data-bs-target="#galleryModal"
+                  data-img="img/Volcanes/Volcan Irazu2.jpg"
+                  data-title="Macizo del Irazú"
+                  data-desc="Paisaje de alta montaña en los alrededores del Volcán Irazú.">
+                <img src="img/Volcanes/Volcan Irazu2.jpg" class="d-block w-100 h-100 object-fit-cover" alt="Volcán Irazú 2">
+                <div class="ev-tile-caption">
+                  <span class="ev-tile-cat">Volcanes</span>
+                  <h4>Macizo del Irazú</h4>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-item gallery-slide" data-category="volcanes">
+              <div class="ev-gallery-tile position-relative" style="height: 520px; cursor: pointer;"
+                  data-bs-toggle="modal" data-bs-target="#galleryModal"
+                  data-img="img/Volcanes/Volcan Irazu3.jpg"
+                  data-title="Mirador Volcán Irazú"
+                  data-desc="Horizonte despejado desde las tierras altas volcánicas de Cartago.">
+                <img src="img/Volcanes/Volcan Irazu3.jpg" class="d-block w-100 h-100 object-fit-cover" alt="Volcán Irazú 3">
+                <div class="ev-tile-caption">
+                  <span class="ev-tile-cat">Volcanes</span>
+                  <h4>Mirador Volcán Irazú</h4>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-item gallery-slide" data-category="volcanes">
+              <div class="ev-gallery-tile position-relative" style="height: 520px; cursor: pointer;"
+                  data-bs-toggle="modal" data-bs-target="#galleryModal"
+                  data-img="img/Volcanes/Volcan Irazu4.jpg"
+                  data-title="Cumbre del Irazú"
+                  data-desc="Contrastes de vegetación de altura y suelo volcánico en el Irazú.">
+                <img src="img/Volcanes/Volcan Irazu4.jpg" class="d-block w-100 h-100 object-fit-cover" alt="Volcán Irazú 4">
+                <div class="ev-tile-caption">
+                  <span class="ev-tile-cat">Volcanes</span>
+                  <h4>Cumbre del Irazú</h4>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-item gallery-slide" data-category="volcanes">
+              <div class="ev-gallery-tile position-relative" style="height: 520px; cursor: pointer;"
+                  data-bs-toggle="modal" data-bs-target="#galleryModal"
+                  data-img="img/Volcanes/Voltan Turrialba.jpg"
+                  data-title="Volcán Turrialba"
+                  data-desc="Majestuosa vista del coloso del Volcán Turrialba al final de la ruta.">
+                <img src="img/Volcanes/Voltan Turrialba.jpg" class="d-block w-100 h-100 object-fit-cover" alt="Volcán Turrialba">
+                <div class="ev-tile-caption">
+                  <span class="ev-tile-cat">Volcanes</span>
+                  <h4>Volcán Turrialba</h4>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-item gallery-slide" data-category="volcanes">
+              <div class="ev-gallery-tile position-relative" style="height: 520px; cursor: pointer;"
+                  data-bs-toggle="modal" data-bs-target="#galleryModal"
+                  data-img="img/Volcanes/Voltan Turrialba 1.jpg"
+                  data-title="Cráter del Volcán Turrialba"
+                  data-desc="Actividad fumarólica y relieve del macizo del Turrialba.">
+                <img src="img/Volcanes/Voltan Turrialba 1.jpg" class="d-block w-100 h-100 object-fit-cover" alt="Volcán Turrialba 1">
+                <div class="ev-tile-caption">
+                  <span class="ev-tile-cat">Volcanes</span>
+                  <h4>Cráter del Volcán Turrialba</h4>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-item gallery-slide" data-category="volcanes">
+              <div class="ev-gallery-tile position-relative" style="height: 520px; cursor: pointer;"
+                  data-bs-toggle="modal" data-bs-target="#galleryModal"
+                  data-img="img/Volcanes/Voltan Turrialba 2.jpg"
+                  data-title="Laderas del Turrialba"
+                  data-desc="Panorámica de las faldas del Volcán Turrialba rodeadas de neblina.">
+                <img src="img/Volcanes/Voltan Turrialba 2.jpg" class="d-block w-100 h-100 object-fit-cover" alt="Volcán Turrialba 2">
+                <div class="ev-tile-caption">
+                  <span class="ev-tile-cat">Volcanes</span>
+                  <h4>Laderas del Turrialba</h4>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-item gallery-slide" data-category="volcanes">
+              <div class="ev-gallery-tile position-relative" style="height: 520px; cursor: pointer;"
+                  data-bs-toggle="modal" data-bs-target="#galleryModal"
+                  data-img="img/Volcanes/Voltan Turrialba 3.jpg"
+                  data-title="Macizo Volcánico Turrialba"
+                  data-desc="Vistas hacia la vertiente del Caribe desde el Parque Nacional Volcán Turrialba.">
+                <img src="img/Volcanes/Voltan Turrialba 3.jpg" class="d-block w-100 h-100 object-fit-cover" alt="Volcán Turrialba 3">
+                <div class="ev-tile-caption">
+                  <span class="ev-tile-cat">Volcanes</span>
+                  <h4>Macizo Volcánico Turrialba</h4>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-item gallery-slide" data-category="volcanes">
+              <div class="ev-gallery-tile position-relative" style="height: 520px; cursor: pointer;"
+                  data-bs-toggle="modal" data-bs-target="#galleryModal"
+                  data-img="img/Volcanes/Voltan Turrialba 4.jpg"
+                  data-title="Horizonte del Turrialba"
+                  data-desc="Cierre de la expedición contemplando la imponente silueta del Turrialba.">
+                <img src="img/Volcanes/Voltan Turrialba 4.jpg" class="d-block w-100 h-100 object-fit-cover" alt="Volcán Turrialba 4">
+                <div class="ev-tile-caption">
+                  <span class="ev-tile-cat">Volcanes</span>
+                  <h4>Horizonte del Turrialba</h4>
+                </div>
+              </div>
+            </div>
+
+            <!-- =========================================================
+                CATEGORÍA 2: SENDEROS (10 FOTOS)
+                ========================================================= -->
+            <div class="carousel-item gallery-slide" data-category="senderos">
+              <div class="ev-gallery-tile position-relative" style="height: 520px; cursor: pointer;"
+                  data-bs-toggle="modal" data-bs-target="#galleryModal"
+                  data-img="img/Senderos/caminata 1.jpg"
+                  data-title="Travesía en Grupo"
+                  data-desc="Caminantes recorriendo el sendero guiado entre ambos volcanes.">
+                <img src="img/Senderos/caminata 1.jpg" class="d-block w-100 h-100 object-fit-cover" alt="Caminata 1">
+                <div class="ev-tile-caption">
+                  <span class="ev-tile-cat">Senderos</span>
+                  <h4>Travesía en Grupo</h4>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-item gallery-slide" data-category="senderos">
+              <div class="ev-gallery-tile position-relative" style="height: 520px; cursor: pointer;"
+                  data-bs-toggle="modal" data-bs-target="#galleryModal"
+                  data-img="img/Senderos/caminata 2.jpg"
+                  data-title="Senderos de Altura"
+                  data-desc="Avance por trillos de montaña a más de 2.800 m s. n. m.">
+                <img src="img/Senderos/caminata 2.jpg" class="d-block w-100 h-100 object-fit-cover" alt="Caminata 2">
+                <div class="ev-tile-caption">
+                  <span class="ev-tile-cat">Senderos</span>
+                  <h4>Senderos de Altura</h4>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-item gallery-slide" data-category="senderos">
+              <div class="ev-gallery-tile position-relative" style="height: 520px; cursor: pointer;"
+                  data-bs-toggle="modal" data-bs-target="#galleryModal"
+                  data-img="img/Senderos/caminata 3.jpg"
+                  data-title="Expedición Guiada"
+                  data-desc="Acompañamiento técnico durante los 11 kilómetros de recorrido.">
+                <img src="img/Senderos/caminata 3.jpg" class="d-block w-100 h-100 object-fit-cover" alt="Caminata 3">
+                <div class="ev-tile-caption">
+                  <span class="ev-tile-cat">Senderos</span>
+                  <h4>Expedición Guiada</h4>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-item gallery-slide" data-category="senderos">
+              <div class="ev-gallery-tile position-relative" style="height: 520px; cursor: pointer;"
+                  data-bs-toggle="modal" data-bs-target="#galleryModal"
+                  data-img="img/Senderos/paisajes 1.jpg"
+                  data-title="Camino al Turrialba"
+                  data-desc="Ruta escénica conectando las faldas del Irazú con el Turrialba.">
+                <img src="img/Senderos/paisajes 1.jpg" class="d-block w-100 h-100 object-fit-cover" alt="Camino al Turrialba">
+                <div class="ev-tile-caption">
+                  <span class="ev-tile-cat">Senderos</span>
+                  <h4>Camino al Turrialba</h4>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-item gallery-slide" data-category="senderos">
+              <div class="ev-gallery-tile position-relative" style="height: 520px; cursor: pointer;"
+                  data-bs-toggle="modal" data-bs-target="#galleryModal"
+                  data-img="img/Senderos/paisajes 2.jpg"
+                  data-title="Sendero Hacia el Turrialba"
+                  data-desc="Tramo de aproximación al sector del Parque Nacional Volcán Turrialba.">
+                <img src="img/Senderos/paisajes 2.jpg" class="d-block w-100 h-100 object-fit-cover" alt="Entrada Volcán Turrialba">
+                <div class="ev-tile-caption">
+                  <span class="ev-tile-cat">Senderos</span>
+                  <h4>Sendero Hacia el Turrialba</h4>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-item gallery-slide" data-category="senderos">
+              <div class="ev-gallery-tile position-relative" style="height: 520px; cursor: pointer;"
+                  data-bs-toggle="modal" data-bs-target="#galleryModal"
+                  data-img="img/Senderos/paisajes 3.jpg"
+                  data-title="Trillo del Bosque Nuboso"
+                  data-desc="Sendero rodeado de vegetación de altura y neblina matinal.">
+                <img src="img/Senderos/paisajes 3.jpg" class="d-block w-100 h-100 object-fit-cover" alt="Paisajes 1">
+                <div class="ev-tile-caption">
+                  <span class="ev-tile-cat">Senderos</span>
+                  <h4>Trillo del Bosque Nuboso</h4>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-item gallery-slide" data-category="senderos">
+              <div class="ev-gallery-tile position-relative" style="height: 520px; cursor: pointer;"
+                  data-bs-toggle="modal" data-bs-target="#galleryModal"
+                  data-img="img/Senderos/paisajes 4.jpg"
+                  data-title="Mirador en Ruta"
+                  data-desc="Vistas despejadas durante el recorrido por las tierras altas de Cartago.">
+                <img src="img/Senderos/paisajes 4.jpg" class="d-block w-100 h-100 object-fit-cover" alt="Paisajes 2">
+                <div class="ev-tile-caption">
+                  <span class="ev-tile-cat">Senderos</span>
+                  <h4>Mirador en Ruta</h4>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-item gallery-slide" data-category="senderos">
+              <div class="ev-gallery-tile position-relative" style="height: 520px; cursor: pointer;"
+                  data-bs-toggle="modal" data-bs-target="#galleryModal"
+                  data-img="img/Senderos/paisajes.jpg"
+                  data-title="Corredor Ecológico"
+                  data-desc="Senderos naturales protegidos dentro del corredor biológico.">
+                <img src="img/Senderos/paisajes.jpg" class="d-block w-100 h-100 object-fit-cover" alt="Paisajes 3">
+                <div class="ev-tile-caption">
+                  <span class="ev-tile-cat">Senderos</span>
+                  <h4>Corredor Ecológico</h4>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-item gallery-slide" data-category="senderos">
+              <div class="ev-gallery-tile position-relative" style="height: 520px; cursor: pointer;"
+                  data-bs-toggle="modal" data-bs-target="#galleryModal"
+                  data-img="img/Senderos/ruta.jpg"
+                  data-title="Paso de Montaña"
+                  data-desc="Sendero rodeado de vegetación nativa de tierras altas.">
+                <img src="img/Senderos/ruta.jpg" class="d-block w-100 h-100 object-fit-cover" alt="Ruta 1">
+                <div class="ev-tile-caption">
+                  <span class="ev-tile-cat">Senderos</span>
+                  <h4>Paso de Montaña</h4>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-item gallery-slide" data-category="senderos">
+              <div class="ev-gallery-tile position-relative" style="height: 520px; cursor: pointer;"
+                  data-bs-toggle="modal" data-bs-target="#galleryModal"
+                  data-img="img/Senderos/ruta 1.jpg"
+                  data-title="Ruta Volcánica"
+                  data-desc="Tramo rural y ecológico del corredor biológico de Cartago.">
+                <img src="img/Senderos/ruta 1.jpg" class="d-block w-100 h-100 object-fit-cover" alt="Ruta Volcánica">
+                <div class="ev-tile-caption">
+                  <span class="ev-tile-cat">Senderos</span>
+                  <h4>Ruta Volcánica</h4>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Controles Anterior / Siguiente -->
+          <button class="carousel-control-prev" type="button" data-bs-target="#galleryCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon bg-dark bg-opacity-50 p-3 rounded-circle" aria-hidden="true"></span>
+            <span class="visually-hidden">Anterior</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#galleryCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon bg-dark bg-opacity-50 p-3 rounded-circle" aria-hidden="true"></span>
+            <span class="visually-hidden">Siguiente</span>
+          </button>
+        </div>
+
+        <p class="text-muted small text-center mt-3 mb-0">
+          <i class="fa-solid fa-magnifying-glass-plus text-gold me-1"></i> Haz clic sobre cualquier fotografía para ampliarla en pantalla completa.
+        </p>
+      </div>
+    </section>
+    <!-- ===================================================================
+      PROMOCIONAL DEL SITIO / KIT INCLUIDO
+        =================================================================== -->
+    <section id="promocion" class="ev-section-cream py-6">
+      <div class="container">
+        <div class="row align-items-stretch g-4">
+          
+          <!-- Columna 1 (Izquierda): Afiche Promocional Oficial (promo.png) -->
+          <div class="col-md-6 col-lg-3 d-flex" data-aos="fade-right">
+            <div class="ev-poster-frame shadow-sm bg-white p-2 w-100 d-flex flex-column justify-content-between">
+              <img src="img/promo.png" alt="Afiche Promocional Entre Volcanes Cartago Costa Rica" class="img-fluid w-100 h-100 object-fit-cover">
+            </div>
+          </div>
+
+          <!-- Columna 2 (Centro): Detalle de Inscripción y Recomendaciones -->
+          <div class="col-lg-6 d-flex flex-column justify-content-center" data-aos="fade-up">
+            <span class="ev-eyebrow">EDICIÓN LIMITADA • EQUIPAMIENTO INCLUIDO</span>
+            <h2 class="h1 mb-3">Asegura tu Lugar en la Próxima Expedición</h2>
+            <p class="text-muted small lh-lg mb-3">
+              Al registrarte en la travesía oficial <strong>Entre Volcanes</strong> recibes tu kit completo de expedicionario y acompañamiento logístico de principio a fin. Los cupos son limitados para preservar el ecosistema del corredor biológico.
+            </p>
+
+            <div class="row g-2 mb-4">
+              <div class="col-sm-6">
+                <div class="p-3 bg-white border h-100">
+                  <h4 class="h6 text-forest mb-2"><i class="fa-solid fa-circle-check text-gold me-2"></i>Tu inscripción incluye</h4>
+                  <ul class="list-unstyled small text-muted mb-0 d-grid gap-1">
+                    <li>• Guías locales certificados</li>
+                    <li>• Póliza contra accidentes</li>
+                    <li>• Mochila, termo y mapa</li>
+                    <li>• Refrigerio en ruta</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="p-3 bg-white border h-100">
+                  <h4 class="h6 text-forest mb-2"><i class="fa-solid fa-compass text-gold me-2"></i>Recomendaciones</h4>
+                  <ul class="list-unstyled small text-muted mb-0 d-grid gap-1">
+                    <li>• Calzado de montaña</li>
+                    <li>• Capa impermeable</li>
+                    <li>• Mínimo 2 L de agua</li>
+                    <li>• Bloqueador y repelente</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+              <a href="#inscripcion" class="btn ev-btn-gold px-4 py-2">
+                <i class="fa-solid fa-ticket me-2"></i>¡Quiero mi Cupo y Kit!
+              </a>
+              <a href="https://wa.me/50687988283?text=Hola,%20me%20gustaría%20obtener%20más%20información%20sobre%20la%20caminata" target="_blank" rel="noopener noreferrer" class="btn ev-btn-forest-outline px-4 py-2">
+                <i class="fa-brands fa-whatsapp me-2"></i>WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <!-- Columna 3 (Extremo Derecho): Imagen del Kit Promocional -->
+          <div class="col-md-6 col-lg-3 d-flex" data-aos="fade-left">
+            <div class="ev-poster-frame shadow-sm bg-white p-2 w-100 d-flex flex-column justify-content-between">
+              <div class="flex-grow-1 d-flex align-items-center justify-content-center bg-white">
+                <img src="img/promo-kit.jpg" alt="Kit Oficial del Expedicionario Entre Volcanes" class="img-fluid w-100 object-fit-contain" style="max-height: 290px;">
+              </div>
+              <div class="pt-3 pb-2 px-2 text-center border-top">
+                <span class="ev-eyebrow d-block mb-1" style="font-size: 0.7rem;">KIT OFICIAL INCLUIDO</span>
+                <small class="text-muted d-block lh-sm">Mochila de montaña, termo térmico de acero y mapa impermeable</small>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- ===================================================================
+      EXPERIENCIA SENSORIAL 
+        =================================================================== -->
+    <section id="experiencia" class="py-6 bg-white">
+      <div class="container">
+        <div class="text-center mx-auto mb-5" style="max-width: 680px;" data-aos="fade-up">
+          <span class="ev-eyebrow">SONIDOS, PAISAJES Y RUTA</span>
+          <h2 class="display-5 mb-3">Vive la Experiencia Sensorial</h2>
+          <p class="text-muted">Escucha el ambiente natural del bosque nuboso, observa el recorrido y explora el mapa topográfico y altimetría entre ambos volcanes.</p>
+        </div>
+
+        <div class="row justify-content-center g-4">
+          
+          <!-- 1. Audio Ambiental MP3 -->
+          <div class="col-lg-10" data-aos="fade-up">
+            <div class="p-4 border ev-section-cream d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+              <div class="d-flex align-items-center gap-3">
+                <i class="fa-solid fa-volume-high text-gold fs-3"></i>
+                <div>
+                  <h3 class="h6 mb-0">Sonidos Naturales de la Ruta</h3>
+                  <small class="text-muted">Grabación ambiental en el corredor biológico Cartago</small>
+                </div>
+              </div>
+              <audio controls preload="metadata" class="w-100" style="max-width: 440px;">
+                <source src="audio/naturaleza.mp3" type="audio/mpeg">
+                Tu navegador no soporta audio HTML5.
+              </audio>
+            </div>
+          </div>
+
+          <!-- 2. Video YouTube a ancho completo -->
+          <div class="col-lg-10" data-aos="fade-up" data-aos-delay="100">
+            <div class="ratio ratio-16x9 shadow-sm border">
+              <iframe 
+                src="https://www.youtube.com/embed/7faWv_szuf8?rel=0" 
+                title="Video expedición entre volcanes" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                allowfullscreen>
+              </iframe>
+            </div>
+            <small class="text-muted d-block mt-2">
+              <i class="fa-brands fa-youtube text-gold me-1"></i> Vista aérea del sendero entre el Volcán Irazú y el Volcán Turrialba
+            </small>
+          </div>
+
+          <!-- 3. Mapa Interactivo de Wikiloc (Limpio) + Ficha Técnica de Altimetría -->
+          <div class="col-lg-10" data-aos="fade-up" data-aos-delay="200">
+            <!-- Mapa limpio sin textos encimados -->
+            <div class="ev-map-frame shadow-sm border bg-white">
+              <iframe 
+                frameBorder="0" 
+                scrolling="no" 
+                src="https://es.wikiloc.com/wikiloc/spatialArtifacts.do?event=view&id=7439260&measures=off&title=on&near=off&images=off&maptype=H" 
+                width="100%" 
+                height="440" 
+                style="border:0; display:block;"
+                title="Mapa topográfico Volcán Irazú al Volcán Turrialba">
+              </iframe>
+            </div>
+
+            <!-- Panel Inferior de Altimetría y Estadísticas de la Ruta -->
+            <div class="p-4 border border-top-0 ev-section-cream shadow-sm">
+              <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center mb-3 pb-2 border-bottom gap-2">
+                <div>
+                  <span class="ev-eyebrow mb-0 d-block">PERFIL DE ELEVACIÓN Y DATOS GPS</span>
+                  <small class="text-muted">Cruce Ruta 219 / San Pablo hacia Volcán Turrialba, Cartago</small>
+                </div>
+                <a href="https://es.wikiloc.com/rutas-senderismo/caminata-entre-volcanes-volcan-irazu-al-volcan-turrialba-7439260" target="_blank" rel="noopener noreferrer" class="btn ev-btn-forest-outline btn-sm px-3">
+                  Ver perfil completo en Wikiloc <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+                </a>
+              </div>
+            <!-- Gráfica del Perfil de Elevación (Altimetría 3.027 m - 2.635 m) -->
+              <div class="bg-white border p-3 mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="fw-bold text-forest small">3.027 m <small class="text-muted fw-normal">(Salida Irazú)</small></span>
+                  <span class="text-uppercase text-muted" style="font-size: 0.7rem; letter-spacing: 1px;">Perfil Topográfico de Elevación</span>
+                  <span class="fw-bold text-forest small">2.635 m <small class="text-muted fw-normal">(Meta Turrialba)</small></span>
+                </div>
+                <svg viewBox="0 0 800 130" class="w-100 d-block" style="height: 110px;" preserveAspectRatio="none" aria-label="Perfil de altimetría de 3027m a 2635m en 10.62 km">
+                  <defs>
+                    <linearGradient id="altGradient" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#f39c12" stop-opacity="0.75"/>
+                      <stop offset="65%" stop-color="#6b8e23" stop-opacity="0.65"/>
+                      <stop offset="100%" stop-color="#2d4a3e" stop-opacity="0.85"/>
+                    </linearGradient>
+                  </defs>
+                  <!-- Líneas guía horizontales -->
+                  <line x1="0" y1="20" x2="800" y2="20" stroke="#e9ecef" stroke-width="1"/>
+                  <line x1="0" y1="65" x2="800" y2="65" stroke="#e9ecef" stroke-width="1" stroke-dasharray="4 4"/>
+                  <line x1="0" y1="110" x2="800" y2="110" stroke="#dee2e6" stroke-width="1"/>
+                  <!-- Área rellena de la montaña -->
+                  <path d="M0,12 L45,24 L95,38 L145,52 L195,70 L245,86 L285,96 L325,84 L365,74 L415,78 L465,64 L515,62 L565,76 L620,90 L680,102 L735,106 L775,98 L800,94 L800,115 L0,115 Z" fill="url(#altGradient)"/>
+                  <!-- Línea superior del recorrido -->
+                  <path d="M0,12 L45,24 L95,38 L145,52 L195,70 L245,86 L285,96 L325,84 L365,74 L415,78 L465,64 L515,62 L565,76 L620,90 L680,102 L735,106 L775,98 L800,94" fill="none" stroke="#e67e22" stroke-width="3" stroke-linejoin="round"/>
+                </svg>
+                <div class="d-flex justify-content-between text-muted mt-1" style="font-size: 0.72rem;">
+                  <span>0 km</span>
+                  <span>2,5 km</span>
+                  <span>5,0 km</span>
+                  <span>7,5 km</span>
+                  <span class="fw-semibold text-forest">10,62 km</span>
+                </div>
+              </div>  
+              <!-- 6 Tarjetas con los datos bien separados -->
+              <div class="row g-2 text-center">
+                <div class="col-6 col-md-2">
+                  <div class="p-3 bg-white border h-100">
+                    <i class="fa-solid fa-route text-gold mb-1 d-block"></i>
+                    <small class="text-muted d-block text-uppercase" style="font-size: 0.68rem;">Distancia</small>
+                    <strong class="text-forest">10,62 km</strong>
+                  </div>
+                </div>
+                <div class="col-6 col-md-2">
+                  <div class="p-3 bg-white border h-100">
+                    <i class="fa-solid fa-mountain text-gold mb-1 d-block"></i>
+                    <small class="text-muted d-block text-uppercase" style="font-size: 0.68rem;">Altitud Máx.</small>
+                    <strong class="text-forest">3.027 m</strong>
+                  </div>
+                </div>
+                <div class="col-6 col-md-2">
+                  <div class="p-3 bg-white border h-100">
+                    <i class="fa-solid fa-arrow-down-short-wide text-gold mb-1 d-block"></i>
+                    <small class="text-muted d-block text-uppercase" style="font-size: 0.68rem;">Altitud Mín.</small>
+                    <strong class="text-forest">2.635 m</strong>
+                  </div>
+                </div>
+                <div class="col-6 col-md-2">
+                  <div class="p-3 bg-white border h-100">
+                    <i class="fa-solid fa-chart-area text-gold mb-1 d-block"></i>
+                    <small class="text-muted d-block text-uppercase" style="font-size: 0.68rem;">Desnivel + / -</small>
+                    <strong class="text-forest">+202 / -552 m</strong>
+                  </div>
+                </div>
+                <div class="col-6 col-md-2">
+                  <div class="p-3 bg-white border h-100">
+                    <i class="fa-regular fa-clock text-gold mb-1 d-block"></i>
+                    <small class="text-muted d-block text-uppercase" style="font-size: 0.68rem;">Tiempo Est.</small>
+                    <strong class="text-forest">3 h 51 min</strong>
+                  </div>
+                </div>
+                <div class="col-6 col-md-2">
+                  <div class="p-3 bg-white border h-100">
+                    <i class="fa-solid fa-person-hiking text-gold mb-1 d-block"></i>
+                    <small class="text-muted d-block text-uppercase" style="font-size: 0.68rem;">Dificultad</small>
+                    <strong class="text-forest">Fácil • Solo ida</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+        CONTÁCTENOS INFORMATIVO / REDES SOCIALES
+        =================================================================== -->
+    <section id="inscripcion" class="py-6 ev-bg-forest text-white">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <!-- Columna Izquierda: Datos de Coordinación y Redes Sociales -->
+          <div class="col-lg-6" data-aos="fade-right">
+            <span class="ev-eyebrow text-gold">CONTÁCTENOS • COORDINACIÓN OFICIAL</span>
+            <h2 class="display-5 text-white mb-3">Información y Atención al Caminante</h2>
+            <p class="opacity-75 lh-lg mb-4">
+              Para confirmar disponibilidad de cupos, solicitar el itinerario detallado o coordinar tu participación en la próxima salida, comunícate directamente por nuestros canales oficiales en Cartago.
+            </p>
+
+            <div class="d-grid gap-3 mb-4">
+              <div class="d-flex align-items-start gap-3">
+                <i class="fa-solid fa-location-dot text-gold fs-5 mt-1"></i>
+                <div>
+                  <strong class="d-block">Punto de Encuentro y Salida</strong>
+                  <span class="small opacity-75">Cruce Ruta 219 y 417, San Juan de Chicuá, Cartago (5:00 AM)</span>
+                </div>
+              </div>
+              <div class="d-flex align-items-start gap-3">
+                <i class="fa-solid fa-phone-volume text-gold fs-5 mt-1"></i>
+                <div>
+                  <strong class="d-block">Teléfono y Correo Directo</strong>
+                  <span class="small opacity-75">+506 8798-8283 • info@entrevolcanes.cr</span>
+                </div>
+              </div>
+              <div class="d-flex align-items-start gap-3">
+                <i class="fa-solid fa-clock text-gold fs-5 mt-1"></i>
+                <div>
+                  <strong class="d-block">Horario de Atención</strong>
+                  <span class="small opacity-75">Lunes a Sábado de 8:00 AM a 6:00 PM</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Iconos de Redes Sociales -->
+            <div class="pt-3 border-top border-secondary">
+              <p class="small text-uppercase ev-tracking text-gold mb-3">Síguenos en Redes Oficiales</p>
+              <div class="d-flex flex-wrap gap-3">
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="ev-social-btn" aria-label="Instagram Entre Volcanes">
+                  <i class="fa-brands fa-instagram fs-5"></i>
+                </a>
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="ev-social-btn" aria-label="Facebook Entre Volcanes">
+                  <i class="fa-brands fa-facebook-f fs-5"></i>
+                </a>
+                <a href="https://wa.me/50687988283?text=Hola,%20me%20gustaría%20obtener%20más%20información%20sobre%20la%20caminata" target="_blank" rel="noopener noreferrer" class="ev-social-btn" aria-label="WhatsApp Entre Volcanes">
+                  <i class="fa-brands fa-whatsapp fs-5"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Tarjeta Informativa de Reserva Directa (Sin Formulario) -->
+          <div class="col-lg-6" data-aos="fade-left">
+            <div class="ev-form-card p-4 p-md-5 text-dark">
+              <span class="ev-eyebrow mb-1 d-block">CUPOS LIMITADOS • GRUPOS REDUCIDOS</span>
+              <h3 class="h4 mb-3">¿Cómo Reservar tu Espacio?</h3>
+              <p class="text-muted small lh-lg mb-4">
+                Por seguridad y conservación del corredor biológico entre el Irazú y el Turrialba, cada expedición cuenta con un máximo de <strong>20 participantes</strong> acompañados por guías certificados.
+              </p>
+
+              <ul class="list-unstyled small text-muted d-grid gap-3 mb-4">
+                <li class="d-flex align-items-start gap-2">
+                  <i class="fa-solid fa-circle-check text-gold mt-1"></i>
+                  <span><strong>Paso 1:</strong> Consulta fechas disponibles vía WhatsApp o correo electrónico oficial.</span>
+                </li>
+                <li class="d-flex align-items-start gap-2">
+                  <i class="fa-solid fa-circle-check text-gold mt-1"></i>
+                  <span><strong>Paso 2:</strong> Recibe la ficha médica preventiva y los datos para activar tu póliza INS.</span>
+                </li>
+                <li class="d-flex align-items-start gap-2">
+                  <i class="fa-solid fa-circle-check text-gold mt-1"></i>
+                  <span><strong>Paso 3:</strong> Retira tu kit oficial el día de la salida en el punto de encuentro en Cartago.</span>
+                </li>
+              </ul>
+
+              <div class="d-grid gap-2">
+                <a href="https://wa.me/50687988283?text=Hola,%20deseo%20consultar%20disponibilidad%20para%20la%20caminata%20Entre%20Volcanes" target="_blank" rel="noopener noreferrer" class="btn ev-btn-gold py-3">
+                  <i class="fa-brands fa-whatsapp me-2"></i>Consultar Disponibilidad por WhatsApp
+                </a>
+                <a href="mailto:info@entrevolcanes.cr?subject=Consulta%20Expedici%C3%B3n%20Entre%20Volcanes" class="btn ev-btn-forest-outline py-2">
+                  <i class="fa-solid fa-envelope me-2"></i>Escribir a info@entrevolcanes.cr
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+      PIE DE PÁGINA
+      ===================================================================== -->
+  <footer class="ev-footer text-white pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4 pb-4 border-bottom border-secondary align-items-center">
+        <div class="col-md-6">
+          <h4 class="text-white mb-2">Entre Volcanes • Cartago</h4>
+          <p class="small opacity-75 mb-0">
+            Expediciones ecológicas sostenibles entre el Volcán Irazú y el Volcán Turrialba, Costa Rica.
+          </p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <ul class="list-inline small ev-footer-links mb-2">
+            <li class="list-inline-item"><a href="#inicio">Inicio</a></li>
+            <li class="list-inline-item">•</li>
+            <li class="list-inline-item"><a href="#ruta">La Ruta</a></li>
+            <li class="list-inline-item">•</li>
+            <li class="list-inline-item"><a href="#galeria">Galería</a></li>
+            <li class="list-inline-item">•</li>
+            <li class="list-inline-item"><a href="#promocion">Promoción</a></li>
+            <li class="list-inline-item">•</li>
+            <li class="list-inline-item"><a href="#experiencia">Experiencia</a></li>
+            <li class="list-inline-item">•</li>
+            <li class="list-inline-item"><a href="#inscripcion">Registro</a></li>
+          </ul>
+          <div class="d-inline-flex gap-3">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="text-gold" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="text-gold" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://wa.me/50687988283" target="_blank" rel="noopener noreferrer" class="text-gold" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="text-center pt-4 small opacity-50">
+        <p class="mb-0">&copy; 2026 Expedición Entre Volcanes Cartago. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a href="https://wa.me/50687988283?text=Hola,%20me%20gustaría%20obtener%20más%20información%20sobre%20la%20caminata" 
+    class="ev-whatsapp-float" 
+    target="_blank" 
+    rel="noopener noreferrer"
+    title="Escríbenos por WhatsApp"
+    aria-label="Escríbenos por WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- PUNTO 10: Botón ScrollTop -->
+  <button id="scrollTopBtn" class="ev-top-anchor" title="Subir al inicio" aria-label="Subir al inicio">
+    <i class="fa-solid fa-chevron-up"></i>
+  </button>
+
+  <!-- MODAL LIGHTBOX PARA AMPLIAR FOTOGRAFÍAS DE LA GALERÍA -->
+  <div class="modal fade" id="galleryModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+      <div class="modal-content ev-bg-forest text-white border-0 rounded-0">
+        <div class="modal-header border-secondary">
+          <h5 class="modal-title text-white" id="galleryModalTitle">Vista Fotográfica</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body p-0 text-center bg-black">
+          <img src="" id="galleryModalImg" class="img-fluid" style="max-height: 75vh;" alt="Vista ampliada">
+        </div>
+        <div class="modal-footer border-secondary justify-content-start">
+          <p id="galleryModalDesc" class="mb-0 small opacity-75"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Scripts Bootstrap 5, AOS & Lógica Unificada -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
